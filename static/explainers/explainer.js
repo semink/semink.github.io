@@ -49,6 +49,23 @@
             labelSize: stage.clientWidth < 560 ? 26 : 15,
             dur: function (ms) { return reduceMotion ? 0 : ms; },
             // Run fn(elapsedMs) every frame while this step is active and on screen.
+            // A fresh, fading-in drawing layer for a step (removes the previous one).
+            layer: function () {
+                svg.selectAll("g.layer").interrupt().remove();
+                return svg.append("g").attr("class", "layer").attr("opacity", 0)
+                    .call(function (g) { g.transition().duration(ctx.dur(400)).attr("opacity", 1); });
+            },
+            label: function (parent, x, y, text, anchor) {
+                return parent.append("text").attr("x", x).attr("y", y).text(text)
+                    .attr("text-anchor", anchor || "middle").attr("fill", colors.muted)
+                    .attr("font-size", ctx.labelSize).attr("font-family", "inherit");
+            },
+            // Diverging color for values in [-1, 1]: accent ← surface → field.
+            diverging: function (v) {
+                v = Math.max(-1, Math.min(1, v));
+                return v < 0 ? d3.interpolateLab(colors.surface, colors.accent)(-v)
+                             : d3.interpolateLab(colors.surface, colors.field)(v);
+            },
             loop: function (fn) {
                 var t = { fn: fn, timer: null, elapsed: 0 };
                 timers.push(t);

@@ -365,15 +365,6 @@ img {
     margin: var(--space-lg) auto;
 }
 
-/* Research topic image — the only place the product shadow appears */
-.topic__image {
-    width: 100%;
-    max-width: 560px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-hairline);
-    box-shadow: var(--shadow-product);
-}
-
 /* ==========================================================================
    Tiles — full-bleed surfaces; the color change is the divider
    ========================================================================== */
