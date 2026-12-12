@@ -1,0 +1,14 @@
+{{- /* Step-by-step D3 explainer. Usage: {{< explainer id="pde-surrogate" >}}
+     The script at /explainers/<id>.js registers its steps and draws into this figure. */ -}}
+{{- $id := .Get "id" -}}
+<figure class="explainer" data-explainer="{{ $id }}">
+    <div class="explainer__stage" aria-hidden="true"></div>
+    <figcaption class="explainer__caption" aria-live="polite"></figcaption>
+    <nav class="explainer__steps" aria-label="Explainer steps"></nav>
+</figure>
+{{- if not (.Page.Store.Get "d3-loaded") }}
+{{- .Page.Store.Set "d3-loaded" true }}
+<script src="/vendor/d3.v7.min.js" defer></script>
+<script src="/explainers/explainer.js" defer></script>
+{{- end }}
+<script src="/explainers/{{ $id }}.js" defer></script>

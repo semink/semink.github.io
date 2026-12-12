@@ -1,5 +1,5 @@
 name = "Semin Kwak"
-title = "Research Scientist at Sony AI"
+title = "Senior Research Scientist · AI4Science Team Lead at Sony AI"
 location = "Zurich, Switzerland"
 email = "semin.kwak@sony.com"
 orcid = "0000-0002-8713-4428"
@@ -29,11 +29,18 @@ location = "South Korea"
 period = "2007 – 2013"
 
 [[experience]]
+title = "Senior Research Scientist · Team & Tech Lead"
+company = "Sony AI"
+logo = "/images/logos/sony-ai.png"
+location = "Zurich, Switzerland"
+period = "07/2026 – Present"
+
+[[experience]]
 title = "Research Scientist"
 company = "Sony AI"
 logo = "/images/logos/sony-ai.png"
 location = "Zurich, Switzerland"
-period = "11/2024 – Present"
+period = "11/2024 – 06/2026"
 
 [[experience]]
 title = "Postdoctoral Researcher"
@@ -71,41 +78,29 @@ location = "Daejeon, South Korea"
 period = "03/2013 – 02/2015"
 
 [[interests]]
-title = "Graph Signal Processing"
-description = "Signal processing on non-Euclidean domains with applications to network analysis"
+title = "Neural PDE Surrogates"
+description = "Learned surrogates for expensive physics simulation"
 
 [[interests]]
-title = "Traffic Flow Prediction"
-description = "Time series forecasting for transportation systems using deep learning"
+title = "ML Infrastructure for Research"
+description = "Experiment tracking and GPU scheduling that let teams and LLM agents iterate fast"
 
 [[interests]]
-title = "Neural Networks on Graphs"
-description = "Graph convolutional networks and spectral methods for structured data"
+title = "Graph Signal Processing & GNNs"
+description = "Spectral methods on directed and undirected graphs"
 
 [[interests]]
-title = "AI-driven Semiconductor Design"
-description = "Machine learning for chip design optimization and performance prediction"
+title = "Spatio-temporal Forecasting"
+description = "Traffic prediction on sensor networks"
 
-[[interests]]
-title = "Deep Learning"
-description = "Advanced architectures including CNNs, RNNs, attention mechanisms"
+[[skills]]
+label = "Research"
+items = "Neural PDE surrogates, graph neural networks, graph signal processing, time-series forecasting, Bayesian inference, convex optimization"
 
-[[interests]]
-title = "Machine Learning & Optimization"
-description = "Classical and modern optimization algorithms for complex problems"
+[[skills]]
+label = "ML engineering"
+items = "PyTorch, PyTorch Lightning, MLflow, Ray Tune, Docker, GitHub Actions, GPU job scheduling, LLM-agent workflows"
 
 [[skills]]
 label = "Programming"
-items = "Python, MATLAB, C/C++, JavaScript, SQL"
-
-[[skills]]
-label = "ML/DL"
-items = "PyTorch, TensorFlow, scikit-learn, NumPy, Pandas"
-
-[[skills]]
-label = "Methods"
-items = "Graph Neural Networks, CNNs, RNNs, LSTMs, Transformers"
-
-[[skills]]
-label = "Tools"
-items = "Git, Docker, Ray Tune, Plotly, D3.js"
+items = "Python, C/C++, MATLAB, JavaScript (D3)"

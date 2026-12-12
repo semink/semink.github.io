@@ -8,11 +8,21 @@ This page offers a concise overview of my research endeavors, presented starting
 
 {{% tile %}}
 
+## Neural PDE surrogates
+
+At Sony AI, I lead a team developing neural surrogates for partial differential equations, with semiconductor device (TCAD) simulation as the main application. Numerical TCAD solvers are accurate but slow; learned surrogates trained on solver outputs can replace many of those runs once they are accurate enough on real industrial data. Our recent work on a new surrogate method, developed during a six-month internship project I led, is currently under review at ICLR 2027.
+
+{{< explainer id="pde-surrogate" >}}
+
+{{% /tile %}}
+
+{{% tile %}}
+
 ## Graph signal processing (GSP)
 
 <img src="/images/gsp.jpg" alt="Graph signal processing" class="topic__image">
 
-As a postdoctoral researcher, I've been dedicated to advancing the field of Graph Signal Processing (GSP). This captivating domain bridges the gap between graph theory and signal processing. At its core, GSP aims to process signals defined on graphs, considering the irregular relationships inherent to such structures. This contrasts with traditional signal processing, which assumes signals are defined on a Euclidean domain. My current research delves into defining the graph Fourier transform for directed graphs, mirroring the Fourier transform's role in conventional signal processing.
+As a postdoctoral researcher at USC, I worked on Graph Signal Processing (GSP). This captivating domain bridges the gap between graph theory and signal processing. At its core, GSP aims to process signals defined on graphs, considering the irregular relationships inherent to such structures. This contrasts with traditional signal processing, which assumes signals are defined on a Euclidean domain. My work there focused on defining the graph Fourier transform for directed graphs, mirroring the Fourier transform's role in conventional signal processing.
 
 {{% /tile %}}
 

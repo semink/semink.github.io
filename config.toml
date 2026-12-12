@@ -11,7 +11,7 @@ title = "SEMIN KWAK"
 
 [params]
     author = "SEMIN KWAK"
-    description = "Postdoctoral researcher at the University of Southern California"
+    description = "Senior Research Scientist and AI4Science team lead at Sony AI, working on neural PDE surrogates"
     
 [[menu.main]]
     name = "Research"

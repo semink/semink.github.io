@@ -22,6 +22,7 @@
     --color-surface-black: #000000;
     --color-on-primary: #ffffff;
     --color-on-dark: #ffffff;
+    --color-field-hot: #e8590c; /* data color for physical fields in explainers */
 
     /* Radius */
     --radius-xs: 5px;
@@ -586,7 +587,7 @@ img {
 
 .skills {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-xl);
 }
 
@@ -735,3 +736,74 @@ img {
     }
 }
 
+
+/* ==========================================================================
+   Explainer — step-by-step D3 figure inside a research tile
+   ========================================================================== */
+.explainer {
+    margin: var(--space-xl) 0 0;
+    outline: none;
+}
+
+.explainer__stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font-text);
+}
+
+.explainer__caption {
+    min-height: 4.5em;
+    margin-top: var(--space-md);
+    color: var(--color-ink-muted-80);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.explainer__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+}
+
+.explainer__step {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 6px 14px 6px 6px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.explainer__num {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-canvas-parchment);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.explainer__step.is-active {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.explainer__step.is-active .explainer__num {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.explainer__step:focus-visible,
+.explainer:focus-visible {
+    outline: 2px solid var(--color-primary-focus);
+    outline-offset: 2px;
+}
