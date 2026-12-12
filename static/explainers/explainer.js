@@ -52,6 +52,7 @@
             // A fresh, fading-in drawing layer for a step (removes the previous one).
             layer: function () {
                 svg.selectAll("g.layer").interrupt().remove();
+                d3.select(stage).selectAll("canvas").remove();
                 return svg.append("g").attr("class", "layer").attr("opacity", 0)
                     .call(function (g) { g.transition().duration(ctx.dur(400)).attr("opacity", 1); });
             },
@@ -65,6 +66,33 @@
                 v = Math.max(-1, Math.min(1, v));
                 return v < 0 ? d3.interpolateLab(colors.surface, colors.accent)(-v)
                              : d3.interpolateLab(colors.surface, colors.field)(v);
+            },
+            // A smooth raster region (e.g. a wave field) laid over the SVG at viewBox
+            // coordinates (x, y, w, h). The browser scales it up with bilinear filtering.
+            // paint(fn) fills it with fn(u, v) in [-1, 1], u and v in viewBox units.
+            raster: function (x, y, w, h, res) {
+                var cv = document.createElement("canvas");
+                cv.width = res; cv.height = Math.round(res * h / w);
+                cv.className = "explainer__canvas";
+                cv.style.left = (x / W * 100) + "%"; cv.style.top = (y / H * 100) + "%";
+                cv.style.width = (w / W * 100) + "%"; cv.style.height = (h / H * 100) + "%";
+                stage.appendChild(cv);
+                var g = cv.getContext("2d"), img = g.createImageData(cv.width, cv.height);
+                var lut = d3.range(256).map(function (i) { return d3.rgb(ctx.diverging(i / 127.5 - 1)); });
+                var su = w / cv.width, sv = h / cv.height;
+                return {
+                    cols: cv.width, rows: cv.height,
+                    // pixel centers in viewBox units, for precomputation
+                    at: function (i, j) { return [x + (i + 0.5) * su, y + (j + 0.5) * sv]; },
+                    paint: function (fn) {
+                        var d = img.data, k = 0;
+                        for (var j = 0; j < cv.height; j++) for (var i = 0; i < cv.width; i++, k += 4) {
+                            var v = fn(i, j), c = lut[Math.max(0, Math.min(255, Math.round((v + 1) * 127.5)))];
+                            d[k] = c.r; d[k + 1] = c.g; d[k + 2] = c.b; d[k + 3] = 255;
+                        }
+                        g.putImageData(img, 0, 0);
+                    }
+                };
             },
             loop: function (fn) {
                 var t = { fn: fn, timer: null, elapsed: 0 };

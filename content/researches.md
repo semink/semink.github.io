@@ -18,6 +18,16 @@ At Sony AI, I lead a team developing neural surrogates for partial differential 
 
 {{% tile %}}
 
+## ML infrastructure for research {#ml-infra}
+
+Research moves at the speed of its experiments. On my team I built the infrastructure that lets a small group, and the LLM agents it works with, run experiments at scale: a queue-based training system that turns separate single-GPU workstations into one shared pool, a single MLflow server that records every run, and GitHub issue templates with CI that generate each run's configuration automatically. Together they raised our GPU utilization by more than 6× and made every experiment available for agents to query and analyze.
+
+{{< explainer id="ml-infra" >}}
+
+{{% /tile %}}
+
+{{% tile %}}
+
 ## Graph signal processing (GSP) {#gsp}
 
 As a postdoctoral researcher at USC, I worked on Graph Signal Processing (GSP). This captivating domain bridges the gap between graph theory and signal processing. At its core, GSP aims to process signals defined on graphs, considering the irregular relationships inherent to such structures. This contrasts with traditional signal processing, which assumes signals are defined on a Euclidean domain. My work there focused on defining the graph Fourier transform for directed graphs, mirroring the Fourier transform's role in conventional signal processing.

@@ -64,6 +64,7 @@ description = "Learned surrogates for expensive physics simulation"
 
 [[interests]]
 title = "ML Infrastructure for Research"
+link = "/researches/#ml-infra"
 description = "Experiment tracking and GPU scheduling that let teams and LLM agents iterate fast"
 
 [[interests]]

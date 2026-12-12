@@ -6,27 +6,26 @@
 
     var LAMBDA = 36, K = 2 * Math.PI / LAMBDA, D = LAMBDA / 2, N = 8, OMEGA = 2 * Math.PI / 1100; // rad per ms
 
-    // Precompute distances from each antenna to each cell of a grid.
-    function makeField(L, x0, y0, w, h, nx, ny, ax, ay) {
-        var cw = w / nx, ch = h / ny, cells = [], elems = d3.range(N).map(function (n) { return (n - (N - 1) / 2) * D; });
-        for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
-            var px = x0 + (i + 0.5) * cw, py = y0 + (j + 0.5) * ch;
-            cells.push({
-                i: i, j: j,
-                r: elems.map(function (ex) { return Math.hypot(px - (ax + ex), py - ay); })
-            });
+    // Wave field on a smooth canvas raster; distances to each element precomputed per pixel.
+    function makeField(ctx, x0, y0, w, h, res, ax, ay) {
+        var elems = d3.range(N).map(function (n) { return (n - (N - 1) / 2) * D; });
+        var R = ctx.raster(x0, y0, w, h, res), P = R.cols * R.rows;
+        var kr = new Float32Array(P * N), amp = new Float32Array(P * N);
+        for (var j = 0; j < R.rows; j++) for (var i = 0; i < R.cols; i++) {
+            var p = R.at(i, j), base = (j * R.cols + i) * N;
+            for (var n = 0; n < N; n++) {
+                var r = Math.hypot(p[0] - (ax + elems[n]), p[1] - ay);
+                kr[base + n] = K * r; amp[base + n] = 1.5 / Math.sqrt(Math.max(r, LAMBDA));
+            }
         }
-        var g = L.append("g");
-        var rects = g.selectAll("rect").data(cells).join("rect")
-            .attr("x", function (c) { return x0 + c.i * cw; }).attr("y", function (c) { return y0 + c.j * ch; })
-            .attr("width", cw + 0.4).attr("height", ch + 0.4);
         return {
             elems: elems,
             paint: function (ctx, t, phases) {
-                rects.attr("fill", function (c) {
-                    var re = 0;
-                    for (var n = 0; n < N; n++) re += Math.cos(K * c.r[n] - OMEGA * t + phases[n]) / Math.sqrt(Math.max(c.r[n], LAMBDA));
-                    return ctx.diverging(re * 1.5);
+                var wt = OMEGA * t, cols = R.cols;
+                R.paint(function (i, j) {
+                    var base = (j * cols + i) * N, re = 0;
+                    for (var n = 0; n < N; n++) re += amp[base + n] * Math.cos(kr[base + n] - wt + phases[n]);
+                    return re;
                 });
             }
         };
@@ -53,7 +52,7 @@
                 caption: "Drop several pebbles into a pond and their ripples add up: in some directions the waves reinforce, in others they cancel. An antenna array works the same way. Each element radiates a wave, and together they form a beam.",
                 enter: function (ctx) {
                     var L = ctx.layer(), ax = 400, ay = 288;
-                    var f = makeField(L, 40, 20, 720, 260, 96, 36, ax, ay);
+                    var f = makeField(ctx, 40, 20, 720, 260, 260, ax, ay);
                     antennas(ctx, L, ax, ay, f.elems);
                     ctx.label(L, ax, ay + 28, "antenna array");
                     var zero = f.elems.map(function () { return 0; });
@@ -66,7 +65,7 @@
                 caption: "Changing the phase of each element steers the main beam toward the intended user, while a null in the pattern points at another user so that the signal does not interfere. During my M.S. at KAIST, with Samsung Electronics, I formulated beam-pattern synthesis as a convex program to reach the global optimum; the work led to a US patent and journal papers.",
                 enter: function (ctx) {
                     var L = ctx.layer(), c = ctx.colors, ax = 235, ay = 288;
-                    var f = makeField(L, 40, 20, 390, 260, 52, 36, ax, ay);
+                    var f = makeField(ctx, 40, 20, 390, 260, 150, ax, ay);
                     antennas(ctx, L, ax, ay, f.elems);
 
                     // Polar plot of the array factor (upper half plane, 0° = straight up).
