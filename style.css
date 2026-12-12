@@ -738,6 +738,22 @@ img {
     outline: none;
 }
 
+.explainer__stage {
+    position: relative;
+}
+
+.explainer__canvas {
+    position: absolute;
+    pointer-events: none;
+    animation: explainer-fade 0.4s ease both;
+}
+
+@keyframes explainer-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .explainer__canvas { animation: none; }
+}
+
 .explainer__stage svg {
     display: block;
     width: 100%;
