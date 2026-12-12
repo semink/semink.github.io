@@ -1,28 +1,28 @@
 # Personal Site Design Language
 
-The visual and interaction vocabulary for semink.github.io, adopted from `designmd/apple-DESIGN.md`. Each term maps to a CSS custom property in `static/style.css`.
+The visual vocabulary for semink.github.io, adopted from `designmd/stripe-DESIGN.md` (ADR 0005). Each term maps to a CSS custom property in `static/style.css`.
 
 ## Language
 
-**Action Blue**:
-The single interactive accent (#0066cc) used for links, pill CTAs, and the focus ring. Every "click me" signal uses it; no second accent exists.
-_Avoid_: brand blue, link color
+**Indigo**:
+The single interactive accent (#533afd) used for links, pill buttons, the active explainer step and the focus ring. No second accent exists.
+_Avoid_: brand purple, link color
 
-**Surface tile**:
-A full-bleed, edge-to-edge section. Light and dark tiles alternate, and the color change itself acts as the divider.
-_Avoid_: card, panel, container
+**Ink**:
+The deep navy (#0d253d) used for headings and text. Never pure black.
+_Avoid_: black, dark gray
 
-**Parchment**:
-The signature off-white (#f5f5f7) used for alternating tiles and the footer to break consecutive white surfaces.
-_Avoid_: light gray, beige
+**Canvas soft**:
+The cool off-white (#f6f9fc) used for the hero, alternating tiles and the footer.
+_Avoid_: parchment, light gray
 
-**Product shadow**:
-The only drop-shadow in the system (`3px 5px 30px rgba(0, 0, 0, 0.22)`), applied exclusively to imagery resting on a surface.
-_Avoid_: card shadow, elevation, glow
+**Hairline card**:
+A white surface with a 1px #e3e8ee border and the soft blue-tinted card shadow. Used for research interests.
+_Avoid_: panel, box
 
-**Tile rhythm**:
-The predictable light → dark → light pulse across surfaces, produced by alternating tile modes.
-_Avoid_: alternating sections
+**Field color**:
+The data color (#ea2261) for physical fields in explainer figures. It is never used for interface elements.
+_Avoid_: accent, highlight
 
 # Publications
 

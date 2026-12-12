@@ -5,6 +5,8 @@
             <p class="section__subtitle">Education and professional experience</p>
         </header>
 
+        <div class="background-grid">
+        <div>
         <h3 class="group-label group-label--first">Education</h3>
         <ul class="timeline">
             {{ range hugo.Data.profile.education }}
@@ -20,7 +22,9 @@
             {{ end }}
         </ul>
 
-        <h3 class="group-label">Experience</h3>
+        </div>
+        <div>
+        <h3 class="group-label group-label--first">Experience</h3>
         <ul class="timeline">
             {{ range hugo.Data.profile.experience }}
             <li class="timeline__item">
@@ -29,9 +33,12 @@
                     <p class="timeline__period">{{ .period }}</p>
                     <p class="timeline__title">{{ .title }} &middot; {{ .company }}</p>
                     <p class="timeline__meta">{{ .location }}</p>
+                    {{ with .previous }}<p class="timeline__previous">Previously {{ . }}</p>{{ end }}
                 </div>
             </li>
             {{ end }}
         </ul>
+        </div>
+        </div>
     </div>
 </section>

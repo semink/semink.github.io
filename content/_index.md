@@ -4,4 +4,6 @@ title: "SEMIN KWAK"
 
 ## About
 
-I am currently a Research Scientist at Sony AI, focusing on developing cutting-edge machine learning models for optimizing chip design. Previously, I was a postdoctoral researcher at the University of Southern California, collaborating with Prof. Antonio Ortega in electrical engineering and supported by the Swiss National Science Foundation (SNSF) through the Postdoc.Mobility fund. I completed my Bachelor’s at Yonsei University under the guidance of Prof. Dong-Hyun Kim and my Master’s at the Korea Advanced Institute of Science and Technology (KAIST) with Prof. Joohwan Chun. I earned my Ph.D. at École Polytechnique Fédérale de Lausanne (EPFL), Switzerland, studying under Prof. Nikolas Geroliminis from 2017 to 2022. My research interests span graph signal processing, traffic flow prediction, radar signal processing, deep neural networks, and AI-driven semiconductor design.
+I lead an AI4Science team at Sony AI in Zürich, building neural PDE surrogates that accelerate semiconductor (TCAD) simulation on industrial data. Alongside the research, I build the ML infrastructure — centralized experiment tracking and queue-based GPU scheduling — that lets a small team and its LLM agents run experiments at scale.
+
+Before Sony, I was an SNSF Postdoc.Mobility fellow at USC with Prof. Antonio Ortega, working on graph signal processing and graph neural networks. I received my Ph.D. in Electrical Engineering from EPFL under Prof. Nikolas Geroliminis, on traffic forecasting for freeway networks.
