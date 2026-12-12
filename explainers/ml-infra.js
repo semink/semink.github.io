@@ -119,24 +119,34 @@
                 enter: function (ctx) {
                     var L = ctx.layer(), c = ctx.colors;
                     var steps = ["issue", "CI config", "queue", "GPUs", "MLflow", "LLM agent"];
-                    var X = steps.map(function (_, i) { return 75 + i * 130; }), Y = 110, BW = 88, BH = 46;
-                    L.append("line").attr("x1", X[0]).attr("x2", X[5]).attr("y1", Y).attr("y2", Y).attr("stroke", c.hairline).attr("stroke-width", 2);
+                    // Wide: one row. Narrow: a two-row snake with bigger boxes, so the labels
+                    // (enlarged on small screens) fit inside them.
+                    var narrow = ctx.labelSize > 20, BW, BH, P;
+                    if (narrow) {
+                        BW = 230; BH = 66;
+                        P = [[140, 50], [400, 50], [660, 50], [660, 160], [400, 160], [140, 160]];
+                    } else {
+                        BW = 88; BH = 46;
+                        P = steps.map(function (_, i) { return [75 + i * 130, 110]; });
+                    }
+                    var below = BH / 2 + 16, dotR = narrow ? 10 : 6, cell = narrow ? 24 : 12;
+                    L.append("path").attr("d", d3.line()(P)).attr("fill", "none").attr("stroke", c.hairline).attr("stroke-width", 2);
                     var runs = L.append("g");   // under the boxes: runs show only between stages
                     steps.forEach(function (s, i) {
                         var hub = i === 4;
-                        L.append("rect").attr("x", X[i] - BW / 2).attr("y", Y - BH / 2).attr("width", BW).attr("height", BH).attr("rx", 8)
+                        L.append("rect").attr("x", P[i][0] - BW / 2).attr("y", P[i][1] - BH / 2).attr("width", BW).attr("height", BH).attr("rx", 8)
                             .attr("fill", c.canvas).attr("stroke", hub ? c.accent : c.hairline).attr("stroke-width", hub ? 1.8 : 1);
-                        ctx.label(L, X[i], Y + 6, s).attr("fill", c.ink);
+                        ctx.label(L, P[i][0], P[i][1] + ctx.labelSize * 0.35, s).attr("fill", c.ink);
                     });
                     // Runs collected in MLflow
                     var grid = L.append("g"), cells = d3.range(24);
                     grid.selectAll("rect").data(cells).join("rect")
-                        .attr("x", function (k) { return X[4] - 48 + (k % 8) * 12; })
-                        .attr("y", function (k) { return Y + 40 + Math.floor(k / 8) * 12; })
-                        .attr("width", 9).attr("height", 9).attr("rx", 2).attr("fill", c.surface).attr("stroke", c.hairline);
-                    ctx.label(L, X[4], Y + 100, "every run");
+                        .attr("x", function (k) { return P[4][0] - 4 * cell + (k % 8) * cell; })
+                        .attr("y", function (k) { return P[4][1] + below + Math.floor(k / 8) * cell; })
+                        .attr("width", cell - 3).attr("height", cell - 3).attr("rx", 2).attr("fill", c.surface).attr("stroke", c.hairline);
+                    if (!narrow) ctx.label(L, P[4][0], P[4][1] + below + 60, "every run");
                     // The agent's report: a learning-curve comparison
-                    var px = X[5] - 50, py = Y + 40, pw = 100, ph = 50;
+                    var pw = narrow ? 200 : 100, ph = narrow ? 76 : 50, px = P[5][0] - pw / 2, py = P[5][1] + below;
                     L.append("rect").attr("x", px).attr("y", py).attr("width", pw).attr("height", ph).attr("rx", 4)
                         .attr("fill", c.canvas).attr("stroke", c.hairline);
                     // Two learning curves: the agent compares runs.
@@ -149,13 +159,13 @@
                     var report = L.append("g").attr("opacity", 0);
                     report.append("path").attr("d", curve(0)).attr("fill", "none").attr("stroke", c.muted).attr("stroke-width", 1.5);
                     report.append("path").attr("d", curve(1)).attr("fill", "none").attr("stroke", c.accent).attr("stroke-width", 1.8);
-                    ctx.label(L, X[5], Y + 108, "report");
+                    if (!narrow) ctx.label(L, P[5][0], P[5][1] + below + 68, "report");
 
                     var filled = 0, lastSpawn = -1;
                     function spawn() {
-                        var dot = runs.append("circle").attr("r", 6).attr("cx", X[0]).attr("cy", Y).attr("fill", c.accent);
+                        var dot = runs.append("circle").attr("r", dotR).attr("cx", P[0][0]).attr("cy", P[0][1]).attr("fill", c.accent);
                         var tr = dot;
-                        for (var i = 1; i <= 4; i++) tr = tr.transition().duration(ctx.dur(450)).ease(d3.easeLinear).attr("cx", X[i]);
+                        for (var i = 1; i <= 4; i++) tr = tr.transition().duration(ctx.dur(450)).ease(d3.easeLinear).attr("cx", P[i][0]).attr("cy", P[i][1]);
                         tr.on("end", function () {
                             dot.remove();
                             grid.selectAll("rect").filter(function (k) { return k === filled % 24; })
