@@ -856,3 +856,8 @@ body { font-size: 16px; line-height: 1.6; letter-spacing: 0; font-feature-settin
 
 /* Anchored research headings clear the sticky nav */
 .content h2[id] { scroll-margin-top: calc(var(--nav-height) + var(--space-lg)); }
+
+/* A page that ends with a full-bleed tile needs no extra bottom padding:
+   the tile already has its own, and doubling it left an empty band above the footer. */
+.page:has(> .content > .tile:last-child) { padding-bottom: 0; }
+.site-footer { border-top: 1px solid var(--color-hairline); }
