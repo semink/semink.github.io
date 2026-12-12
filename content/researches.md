@@ -10,7 +10,7 @@ This page offers a concise overview of my research endeavors, presented starting
 
 ## Neural PDE surrogates {#pde-surrogates}
 
-At Sony AI, I lead a team developing neural surrogates for partial differential equations, with semiconductor device (TCAD) simulation as the main application. Numerical TCAD solvers are accurate but slow; learned surrogates trained on solver outputs can replace many of those runs once they are accurate enough on real industrial data. Our recent work on a new surrogate method, developed during a six-month internship project I led, is currently under review at ICLR 2027.
+At Sony AI, I lead a team developing neural surrogates for partial differential equations in industrial engineering applications. Numerical solvers for these problems are accurate but slow; learned surrogates trained on solver outputs can replace many of those runs once they are accurate enough on real industrial data. Our recent work on a new surrogate method, developed during a six-month internship project I led, is currently under review at ICLR 2027.
 
 {{< explainer id="pde-surrogate" >}}
 
