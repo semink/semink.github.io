@@ -1,5 +1,7 @@
+{{- /* No indentation: this shortcode is called with {{% %}}, so its output is read as Markdown,
+     and an indented line after an HTML block would become a code block. */ -}}
 <section class="tile">
-    <div class="tile__inner">
-        {{ .Inner }}
-    </div>
+<div class="tile__inner">
+{{ .Inner }}
+</div>
 </section>
