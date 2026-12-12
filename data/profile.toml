@@ -34,13 +34,7 @@ company = "Sony AI"
 logo = "/images/logos/sony-ai.png"
 location = "Zurich, Switzerland"
 period = "07/2026 – Present"
-
-[[experience]]
-title = "Research Scientist"
-company = "Sony AI"
-logo = "/images/logos/sony-ai.png"
-location = "Zurich, Switzerland"
-period = "11/2024 – 06/2026"
+previous = "Research Scientist, 11/2024 – 06/2026"
 
 [[experience]]
 title = "Postdoctoral Researcher"
@@ -54,28 +48,14 @@ title = "Postdoctoral Researcher"
 company = "EPFL"
 logo = "/images/logos/epfl.png"
 location = "Lausanne, Switzerland"
-period = "11/2022 – 04/2023"
+period = "10/2022 – 03/2023"
 
 [[experience]]
-title = "PhD Research"
-company = "EPFL"
-logo = "/images/logos/epfl.png"
-location = "Lausanne, Switzerland"
-period = "04/2017 – 10/2022"
-
-[[experience]]
-title = "Research Associate"
+title = "Research Intern"
 company = "KIST"
 logo = "/images/logos/kist.png"
 location = "Seoul, South Korea"
 period = "05/2016 – 03/2017"
-
-[[experience]]
-title = "Research Assistant"
-company = "KAIST"
-logo = "/images/logos/kaist.png"
-location = "Daejeon, South Korea"
-period = "03/2013 – 02/2015"
 
 [[interests]]
 title = "Neural PDE Surrogates"

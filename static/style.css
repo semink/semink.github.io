@@ -1,56 +1,58 @@
 /* ==========================================================================
-   Design tokens — derived from designmd/apple-DESIGN.md
-   Single accent (Action Blue). One shadow, for imagery only. Flat chrome.
+   Design tokens — derived from designmd/stripe-DESIGN.md (ADR 0005)
+   One accent (Indigo), deep-navy ink, cool off-white bands, hairline cards.
    ========================================================================== */
 :root {
     /* Color */
-    --color-primary: #0066cc;
-    --color-primary-focus: #0071e3;
-    --color-primary-on-dark: #2997ff;
-    --color-ink: #1d1d1f;
-    --color-body: #1d1d1f;
+    --color-primary: #533afd;
+    --color-primary-focus: #4434d4;
+    --color-primary-on-dark: #b9b9f9;
+    --color-ink: #0d253d;
+    --color-body: #273951;
     --color-body-on-dark: #ffffff;
-    --color-body-muted: #cccccc;
-    --color-ink-muted-80: #333333;
-    --color-ink-muted-48: #7a7a7a;
+    --color-body-muted: #a8c3de;
+    --color-ink-muted-80: #273951;
+    --color-ink-muted-48: #64748d;
     --color-divider-soft: rgba(0, 0, 0, 0.04);
-    --color-hairline: #e0e0e0;
+    --color-hairline: #e3e8ee;
     --color-canvas: #ffffff;
-    --color-canvas-parchment: #f5f5f7;
+    --color-canvas-parchment: #f6f9fc;
     --color-surface-pearl: #fafafc;
-    --color-surface-tile-1: #272729;
-    --color-surface-black: #000000;
+    --color-surface-tile-1: #1c1e54;
+    --color-surface-black: #ffffff;
     --color-on-primary: #ffffff;
     --color-on-dark: #ffffff;
-    --color-field-hot: #e8590c; /* data color for physical fields in explainers */
+    --color-field-hot: #ea2261; /* data color for physical fields in explainers */
 
     /* Radius */
-    --radius-xs: 5px;
-    --radius-sm: 8px;
-    --radius-md: 11px;
-    --radius-lg: 18px;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 8px;
     --radius-pill: 9999px;
 
     /* Spacing */
     --space-xxs: 4px;
     --space-xs: 8px;
     --space-sm: 12px;
-    --space-md: 17px;
+    --space-md: 16px;
     --space-lg: 24px;
     --space-xl: 32px;
     --space-xxl: 48px;
     --space-section: 80px;
 
-    /* Typography */
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
-    --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    /* Typography — Inter stands in for Sohne, with ss01 */
+    --font-display: "Inter", -apple-system, system-ui, sans-serif;
+    --font-text: "Inter", -apple-system, system-ui, sans-serif;
 
-    /* Elevation — the single product shadow, imagery only */
-    --shadow-product: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
+    /* Elevation — blue-tinted shadow for cards and the portrait */
+    --shadow-product: 0 13px 27px -5px rgba(50, 50, 93, 0.25), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 2px 5px -1px rgba(50, 50, 93, 0.12), 0 1px 3px -1px rgba(0, 0, 0, 0.1);
 
     /* Layout */
     --content-max: 980px;
     --content-wide: 1440px;
+    --nav-height: 56px;
 }
 
 /* ==========================================================================
@@ -93,7 +95,7 @@ img {
     top: 0;
     z-index: 50;
     background-color: var(--color-surface-black);
-    height: 44px;
+    height: var(--nav-height);
 }
 
 .site-nav__inner {
@@ -644,7 +646,7 @@ img {
 
     .site-nav__menu {
         position: absolute;
-        top: 44px;
+        top: var(--nav-height);
         left: 0;
         right: 0;
         display: none;
@@ -807,3 +809,33 @@ img {
     outline: 2px solid var(--color-primary-focus);
     outline-offset: 2px;
 }
+
+/* ==========================================================================
+   Stripe layer — light chrome, thin display type, hairline cards (ADR 0005)
+   ========================================================================== */
+body { font-size: 16px; line-height: 1.6; letter-spacing: 0; font-feature-settings: "ss01"; }
+.site-nav { border-bottom: 1px solid var(--color-hairline); }
+.site-nav__brand { color: var(--color-ink); font-size: 15px; font-weight: 500; }
+.site-nav__menu a { color: #61718a; font-size: 15px; }
+.site-nav__menu a:hover { color: var(--color-ink); }
+.site-nav__toggle span { background-color: var(--color-ink); }
+@media (max-width: 833px) { .site-nav__menu { border-bottom: 1px solid var(--color-hairline); } }
+
+.hero { background: var(--color-canvas-parchment); color: var(--color-ink); text-align: left; }
+.hero__inner { max-width: var(--content-max); }
+.hero__title { color: var(--color-ink); font-size: 56px; font-weight: 300; letter-spacing: -1.4px; }
+.hero__tagline { color: var(--color-ink-muted-48); font-size: 22px; font-weight: 300; letter-spacing: -0.22px; }
+.hero__actions { justify-content: flex-start; }
+.hero .btn--secondary-dark { color: var(--color-primary); border-color: var(--color-hairline); }
+
+.content h1, .content h2, .section__title { font-weight: 300; letter-spacing: -0.64px; }
+.content strong, .interest__title, .timeline__title { font-weight: 500; }
+.interest { box-shadow: var(--shadow-card); }
+.btn { font-size: 15px; letter-spacing: 0; padding: 8px 16px; min-height: 38px; }
+.section--dark .btn--secondary-dark { color: #ffffff; border-color: #665efd; }
+
+/* Background: education and experience side by side on wide screens */
+.background-grid { display: grid; grid-template-columns: 2fr 3fr; gap: var(--space-xxl); }
+.timeline__previous { margin: 2px 0 0; color: var(--color-ink-muted-48); font-size: 14px; }
+@media (max-width: 833px) { .background-grid { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 833px) { .background-grid > div + div .group-label { margin-top: var(--space-xxl); } }
