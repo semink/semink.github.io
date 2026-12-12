@@ -7,10 +7,17 @@
 
         <div class="interests">
             {{ range hugo.Data.profile.interests }}
+            {{ if .link }}
+            <a class="interest interest--link" href="{{ .link }}">
+                <h3 class="interest__title">{{ .title }}<span class="interest__arrow" aria-hidden="true">&rarr;</span></h3>
+                <p class="interest__desc">{{ .description }}</p>
+            </a>
+            {{ else }}
             <article class="interest">
                 <h3 class="interest__title">{{ .title }}</h3>
                 <p class="interest__desc">{{ .description }}</p>
             </article>
+            {{ end }}
             {{ end }}
         </div>
 

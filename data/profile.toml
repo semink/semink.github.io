@@ -59,6 +59,7 @@ period = "05/2016 – 03/2017"
 
 [[interests]]
 title = "Neural PDE Surrogates"
+link = "/researches/#pde-surrogates"
 description = "Learned surrogates for expensive physics simulation"
 
 [[interests]]
@@ -67,10 +68,12 @@ description = "Experiment tracking and GPU scheduling that let teams and LLM age
 
 [[interests]]
 title = "Graph Signal Processing & GNNs"
+link = "/researches/#gsp"
 description = "Spectral methods on directed and undirected graphs"
 
 [[interests]]
 title = "Spatio-temporal Forecasting"
+link = "/researches/#forecasting"
 description = "Traffic prediction on sensor networks"
 
 [[skills]]
