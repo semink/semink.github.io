@@ -6,7 +6,7 @@
 
     // ---- A metropolitan freeway network: an orbital ring around downtown and six
     // radial freeways. Map panel: x 16–410, y 18–302; downtown at C.
-    var C = [213, 160], RING = [92, 72];
+    var C = [213, 160], RING = [92, 72], INNER = [32, 25];
     var RADIALS = [   // angle (deg, 0 = east, clockwise), outer radius, bend, congestion strength
         [-158, 196, 10, 1.0], [-95, 140, -8, 0.8], [-28, 200, 12, 1.1],
         [32, 198, -10, 0.9], [96, 140, 8, 0.7], [152, 196, -12, 0.85]
@@ -56,7 +56,7 @@
         }
         // radials run inbound: from the edge toward downtown
         RADIALS.forEach(function (r, i) {
-            var a = r[0], outer = polar(a, r[1] * 1.12, r[1] * 0.78), inner = polar(a, 26, 20);
+            var a = r[0], outer = polar(a, r[1] * 1.12, r[1] * 0.78), inner = polar(a, INNER[0], INNER[1]);   // ends on the inner loop
             var mid = polar(a + r[2], r[1] * 0.62, r[1] * 0.45);
             addRoad([outer, mid, inner], false, 8, function (pt, u) {
                 return { road: i, d: 1 - u, amp: r[3], region: sector(a) };
@@ -66,6 +66,11 @@
             var ang = Math.atan2((pt.y - C[1]) / RING[1], (pt.x - C[0]) / RING[0]) * 180 / Math.PI;
             var near = d3.min(RADIALS, function (r) { var dd = Math.abs(((ang - r[0]) % 360 + 540) % 360 - 180); return dd; });
             return { road: "ring", d: 0.45, amp: 0.9 * Math.exp(-near * near / 500), region: sector(ang) };
+        });
+        // downtown inner loop: every radial terminates on it
+        addRoad(d3.range(0, 360, 30).map(function (a) { return polar(a, INNER[0], INNER[1]); }), true, 8, function (pt) {
+            var ang = Math.atan2((pt.y - C[1]) / INNER[1], (pt.x - C[0]) / INNER[0]) * 180 / Math.PI;
+            return { road: "inner", d: 0.05, amp: 0.95, region: sector(ang) };
         });
         HIGHLIGHT = sensors.filter(function (s) { return s.road === 2; })[3];
     }
@@ -83,7 +88,7 @@
         var grid = base.append("g").attr("stroke", c.hairline).attr("stroke-width", 1).attr("opacity", 0.7);
         d3.range(16, 411, 22).forEach(function (x) { grid.append("line").attr("x1", x).attr("x2", x).attr("y1", 18).attr("y2", 302); });
         d3.range(18, 303, 22).forEach(function (y) { grid.append("line").attr("y1", y).attr("y2", y).attr("x1", 16).attr("x2", 410); });
-        base.append("ellipse").attr("cx", C[0]).attr("cy", C[1]).attr("rx", 44).attr("ry", 34)
+        base.append("ellipse").attr("cx", C[0]).attr("cy", C[1]).attr("rx", INNER[0] + 14).attr("ry", INNER[1] + 12)
             .attr("fill", c.hairline).attr("opacity", 0.8);
         roads.forEach(function (rd) {
             base.append("path").attr("d", rd.d).attr("fill", "none").attr("stroke", c.hairline).attr("stroke-width", 16).attr("stroke-linecap", "round");
