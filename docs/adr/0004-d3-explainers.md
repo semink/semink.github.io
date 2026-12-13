@@ -9,3 +9,5 @@ Each research topic gets a small figure that walks the reader through the idea i
 D3 is vendored as `static/vendor/d3.v7.min.js` and loaded with a plain `<script>` tag by the `explainer` shortcode, so ADR 0002's "no JavaScript build step" still holds. `static/explainers/explainer.js` is the shared runtime (steps, buttons, pause off-screen, `prefers-reduced-motion`); each topic adds one `static/explainers/<id>.js`.
 
 Consequence to remember: explainer figures read colors from CSS custom properties, so a theme change restyles them. Keep on-figure text to short labels; explanation belongs in the step captions.
+
+Update (Dec 2026): scalar fields (heat, waves) render through `ctx.field`, a HiDPI canvas laid over the SVG with bilinear upscaling and optional d3 isolines, using two colormaps built from the site palette (`heat`, sequential; `div`, diverging). The homepage hero uses the same visual idea in `static/hero-field.js`, a dependency-free canvas of drifting isolines that pauses off screen and stays still for `prefers-reduced-motion`.
