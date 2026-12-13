@@ -7,6 +7,22 @@
     "use strict";
 
     var W = 800, H = 320;
+
+    // Colormaps built from the site palette. "heat" is sequential with monotonic
+    // lightness (dark navy → indigo → ruby → warm white); "div" is diverging
+    // around the page surface (indigo ← surface → ruby).
+    var CMAPS = {
+        heat: ["#0d253d", "#28207a", "#533afd", "#a92aa4", "#ea2261", "#ff8f5e", "#ffe6b8"],
+        div: ["#1c1e54", "#533afd", "#b9b9f9", "#f6f9fc", "#ffb3c7", "#ea2261", "#6e0d2f"]
+    };
+    var LUTS = {};
+    function lut(name) {
+        if (!LUTS[name]) {
+            var f = d3.piecewise(d3.interpolateLab, CMAPS[name]);
+            LUTS[name] = d3.range(256).map(function (i) { return d3.rgb(f(i / 255)); });
+        }
+        return LUTS[name];
+    }
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function cssVar(el, name, fallback) {
@@ -61,36 +77,71 @@
                     .attr("text-anchor", anchor || "middle").attr("fill", colors.muted)
                     .attr("font-size", ctx.labelSize).attr("font-family", "inherit");
             },
-            // Diverging color for values in [-1, 1]: accent ← surface → field.
-            diverging: function (v) {
-                v = Math.max(-1, Math.min(1, v));
-                return v < 0 ? d3.interpolateLab(colors.surface, colors.accent)(-v)
-                             : d3.interpolateLab(colors.surface, colors.field)(v);
+            // Colormap lookups as CSS colors: heat(v) for v in [0, 1], diverging(v) for v in [-1, 1].
+            heat: function (v) {
+                var c = lut("heat")[Math.max(0, Math.min(255, Math.round(v * 255)))];
+                return c.formatHex();
             },
-            // A smooth raster region (e.g. a wave field) laid over the SVG at viewBox
-            // coordinates (x, y, w, h). The browser scales it up with bilinear filtering.
-            // paint(fn) fills it with fn(u, v) in [-1, 1], u and v in viewBox units.
-            raster: function (x, y, w, h, res) {
+            diverging: function (v) {
+                var c = lut("div")[Math.max(0, Math.min(255, Math.round((v + 1) * 127.5)))];
+                return c.formatHex();
+            },
+            cmapStops: function (name) { return CMAPS[name]; },
+            // Small uppercase panel title.
+            title: function (parent, x, y, text, anchor) {
+                return parent.append("text").attr("x", x).attr("y", y).text(text.toUpperCase())
+                    .attr("text-anchor", anchor || "start").attr("fill", colors.muted)
+                    .attr("font-size", ctx.labelSize * 0.78).attr("font-weight", 600)
+                    .attr("letter-spacing", "0.08em").attr("font-family", "inherit");
+            },
+            // A scalar field drawn on a HiDPI canvas laid over the SVG at viewBox
+            // coordinates (x, y, w, h). Values live on an nx × ny grid and are
+            // upscaled with bilinear filtering; optional isolines are drawn at full
+            // resolution. draw(values, { contours, overlay }) — values in [0, 1] for
+            // "heat", [-1, 1] for "div". overlay(g, sx, sy, dpr) draws in canvas pixels
+            // (sx, sy = pixels per grid cell).
+            field: function (x, y, w, h, o) {
+                o = o || {};
+                var nx = o.nx, ny = o.ny, name = o.cmap || "heat", table = lut(name), div = name === "div";
+                var off = document.createElement("canvas"); off.width = nx; off.height = ny;
+                var og = off.getContext("2d"), img = og.createImageData(nx, ny);
+                var dpr = Math.min(2, window.devicePixelRatio || 1), scale = stage.clientWidth / W;
+                var cw = Math.max(2, Math.round(w * scale * dpr)), ch = Math.max(2, Math.round(h * scale * dpr));
                 var cv = document.createElement("canvas");
-                cv.width = res; cv.height = Math.round(res * h / w);
-                cv.className = "explainer__canvas";
+                cv.width = cw; cv.height = ch; cv.className = "explainer__canvas";
                 cv.style.left = (x / W * 100) + "%"; cv.style.top = (y / H * 100) + "%";
                 cv.style.width = (w / W * 100) + "%"; cv.style.height = (h / H * 100) + "%";
+                cv.style.borderRadius = ((o.radius == null ? 6 : o.radius) * scale) + "px";
+                if (o.delay) cv.style.animationDelay = o.delay + "ms";
                 stage.appendChild(cv);
-                var g = cv.getContext("2d"), img = g.createImageData(cv.width, cv.height);
-                var lut = d3.range(256).map(function (i) { return d3.rgb(ctx.diverging(i / 127.5 - 1)); });
-                var su = w / cv.width, sv = h / cv.height;
+                var g = cv.getContext("2d"), sx = cw / nx, sy = ch / ny;
+                var proj = d3.geoTransform({ point: function (px, py) { this.stream.point(px * sx, py * sy); } });
+                var path = d3.geoPath(proj, g);
                 return {
-                    cols: cv.width, rows: cv.height,
-                    // pixel centers in viewBox units, for precomputation
-                    at: function (i, j) { return [x + (i + 0.5) * su, y + (j + 0.5) * sv]; },
-                    paint: function (fn) {
-                        var d = img.data, k = 0;
-                        for (var j = 0; j < cv.height; j++) for (var i = 0; i < cv.width; i++, k += 4) {
-                            var v = fn(i, j), c = lut[Math.max(0, Math.min(255, Math.round((v + 1) * 127.5)))];
-                            d[k] = c.r; d[k + 1] = c.g; d[k + 2] = c.b; d[k + 3] = 255;
+                    el: cv, nx: nx, ny: ny,
+                    at: function (i, j) { return [x + (i + 0.5) * w / nx, y + (j + 0.5) * h / ny]; },
+                    draw: function (vals, opt) {
+                        opt = opt || {};
+                        var d = img.data;
+                        for (var k = 0, n = nx * ny; k < n; k++) {
+                            var v = vals[k], idx = div ? (v + 1) * 127.5 : v * 255;
+                            var c = table[idx < 0 ? 0 : idx > 255 ? 255 : Math.round(idx)];
+                            d[4 * k] = c.r; d[4 * k + 1] = c.g; d[4 * k + 2] = c.b; d[4 * k + 3] = 255;
                         }
-                        g.putImageData(img, 0, 0);
+                        og.putImageData(img, 0, 0);
+                        g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+                        g.clearRect(0, 0, cw, ch);
+                        // drawImage maps pixel centers to cell centers: shift by half a cell
+                        g.drawImage(off, 0, 0, nx, ny, 0, 0, cw, ch);
+                        if (opt.contours) {
+                            var cs = d3.contours().size([nx, ny]).thresholds(opt.contours)(vals);
+                            g.save(); g.translate(sx / 2, sy / 2);
+                            g.lineWidth = (opt.lineWidth || 0.9) * dpr;
+                            g.strokeStyle = opt.contourColor || "rgba(255,255,255,0.38)";
+                            cs.forEach(function (c) { g.beginPath(); path(c); g.stroke(); });
+                            g.restore();
+                        }
+                        if (opt.overlay) opt.overlay(g, sx, sy, dpr);
                     }
                 };
             },

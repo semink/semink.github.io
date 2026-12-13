@@ -874,3 +874,20 @@ body { font-size: 16px; line-height: 1.6; letter-spacing: 0; font-feature-settin
     .hero__place { font-size: 16px; }
     .hero__actions .btn { width: auto; }
 }
+
+/* Hero background field (hero-field.js): faint isolines on the right, fading out behind the text */
+.hero { position: relative; overflow: hidden; }
+.hero__inner { position: relative; z-index: 1; }
+.hero__field {
+    position: absolute; top: 0; right: 0; width: 62%; height: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+}
+@media (max-width: 833px) {
+    .hero__field {
+        width: 100%; opacity: 0.55;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    }
+}
