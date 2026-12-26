@@ -8,9 +8,9 @@ This page offers a concise overview of my research endeavors, presented starting
 
 {{% tile %}}
 
-## Neural PDE surrogates {#pde-surrogates}
+## Neural surrogates for partial differential equations (PDEs) {#pde-surrogates}
 
-At Sony AI, I lead a team developing neural surrogates for partial differential equations in industrial engineering applications. Numerical solvers for these problems are accurate but slow; learned surrogates trained on solver outputs can replace many of those runs once they are accurate enough on real industrial data. Our recent work on a new surrogate method, developed during a six-month internship project I led, is currently under review at ICLR 2027.
+At Sony AI, I lead a team developing neural surrogates for partial differential equations in industrial engineering applications. Numerical solvers for these problems are accurate but slow; learned surrogates trained on solver outputs can replace many of those runs once they are accurate enough on real industrial data. Our recent work on a new surrogate method, developed during a six-month internship project I led, is currently under review at the International Conference on Learning Representations (ICLR) 2027.
 
 {{< explainer id="pde-surrogate" >}}
 
@@ -18,9 +18,9 @@ At Sony AI, I lead a team developing neural surrogates for partial differential 
 
 {{% tile %}}
 
-## ML infrastructure for research {#ml-infra}
+## Machine learning infrastructure for research {#ml-infra}
 
-Research moves at the speed of its experiments. On my team I built the infrastructure that lets a small group, and the LLM agents it works with, run experiments at scale: a queue-based training system that turns separate single-GPU workstations into one shared pool, a single MLflow server that records every run, and GitHub issue templates with CI that generate each run's configuration automatically. Together they raised our GPU utilization by more than 6× and made every experiment available for agents to query and analyze.
+Research moves at the speed of its experiments. On my team I built the infrastructure that lets a small group, and the large language model (LLM) agents it works with, run experiments at scale: a queue-based training system that turns separate single-GPU workstations into one shared pool, a single MLflow server that records every run, and GitHub issue templates with continuous integration (CI) that generate each run's configuration automatically. Together they raised our GPU utilization by more than 6× and made every experiment available for agents to query and analyze.
 
 {{< explainer id="ml-infra" >}}
 
@@ -30,7 +30,7 @@ Research moves at the speed of its experiments. On my team I built the infrastru
 
 ## Graph signal processing (GSP) {#gsp}
 
-As a postdoctoral researcher at USC, I worked on Graph Signal Processing (GSP). This captivating domain bridges the gap between graph theory and signal processing. At its core, GSP aims to process signals defined on graphs, considering the irregular relationships inherent to such structures. This contrasts with traditional signal processing, which assumes signals are defined on a Euclidean domain. My work there focused on defining the graph Fourier transform for directed graphs, mirroring the Fourier transform's role in conventional signal processing.
+As a postdoctoral researcher at the University of Southern California (USC), I worked on graph signal processing (GSP). This captivating domain bridges the gap between graph theory and signal processing. At its core, GSP aims to process signals defined on graphs, considering the irregular relationships inherent to such structures. This contrasts with traditional signal processing, which assumes signals are defined on a Euclidean domain. My work there focused on defining the graph Fourier transform for directed graphs, mirroring the Fourier transform's role in conventional signal processing.
 
 {{< explainer id="gsp" >}}
 
