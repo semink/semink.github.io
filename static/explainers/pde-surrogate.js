@@ -219,8 +219,8 @@
         setup: function () { MASK = mask(MAIN, NX, NY); MESH = meshFor(MAIN); },
         steps: [
             {
-                label: "PDE",
-                caption: "A partial differential equation describes how a quantity changes across space and time. Here, heat flows from two hot sources toward the cold walls and around insulating inserts; the lines are isotherms.",
+                label: "Equation",
+                caption: "A partial differential equation (PDE) describes how a quantity changes across space and time. Here, heat flows from two hot sources toward the cold walls and around insulating inserts; the lines are isotherms.",
                 enter: function (ctx) {
                     var L = ctx.layer();
                     var f = ctx.field(PX, PY, PW, PH, { nx: NX, ny: NY, cmap: "heat" });

@@ -115,10 +115,10 @@
             },
             {
                 label: "Tracked runs",
-                caption: "Every run then logs to one MLflow server, and training requests are standardized: a GitHub issue template plus CI generate each run's configuration, so nobody types it by hand. With all experiments in one queryable place, LLM agents can compare runs and report results on their own. Agents work freely only when the infrastructure around them is solid.",
+                caption: "Every run then logs to one MLflow server, and training requests are standardized: a GitHub issue template plus continuous integration (CI) generate each run's configuration, so nobody types it by hand. With all experiments in one queryable place, large language model (LLM) agents can compare runs and report results on their own. Agents work freely only when the infrastructure around them is solid.",
                 enter: function (ctx) {
                     var L = ctx.layer(), c = ctx.colors;
-                    var steps = ["issue", "CI config", "queue", "GPUs", "MLflow", "LLM agent"];
+                    var steps = ["issue", "config", "queue", "GPUs", "MLflow", "AI agent"];
                     // Wide: one row. Narrow: a two-row snake with bigger boxes, so the labels
                     // (enlarged on small screens) fit inside them.
                     var narrow = ctx.labelSize > 20, BW, BH, P;

@@ -1,6 +1,6 @@
 name = "Semin Kwak"
 role = "Senior Research Scientist"
-team = "AI4Science Team Lead"
+team = "AI for Science Team Lead"
 org = "Sony AI"
 location = "Zürich, Switzerland"
 email = "semin.kwak@sony.com"
@@ -47,30 +47,30 @@ period = "05/2023 – 11/2024"
 
 [[experience]]
 title = "Postdoctoral Researcher"
-company = "EPFL"
+company = "École Polytechnique Fédérale de Lausanne (EPFL)"
 logo = "/images/logos/epfl.png"
 location = "Lausanne, Switzerland"
 period = "10/2022 – 03/2023"
 
 [[experience]]
 title = "Research Intern"
-company = "KIST"
+company = "Korea Institute of Science and Technology (KIST)"
 logo = "/images/logos/kist.png"
 location = "Seoul, South Korea"
 period = "05/2016 – 03/2017"
 
 [[interests]]
-title = "Neural PDE Surrogates"
+title = "Neural Surrogates for Partial Differential Equations"
 link = "/researches/#pde-surrogates"
 description = "Learned surrogates for expensive physics simulation"
 
 [[interests]]
-title = "ML Infrastructure for Research"
+title = "Machine Learning Infrastructure for Research"
 link = "/researches/#ml-infra"
-description = "Experiment tracking and GPU scheduling that let teams and LLM agents iterate fast"
+description = "Experiment tracking and GPU scheduling that let teams and large language model (LLM) agents iterate fast"
 
 [[interests]]
-title = "Graph Signal Processing & GNNs"
+title = "Graph Signal Processing & Graph Neural Networks"
 link = "/researches/#gsp"
 description = "Spectral methods on directed and undirected graphs"
 
@@ -81,11 +81,11 @@ description = "Traffic prediction on sensor networks"
 
 [[skills]]
 label = "Research"
-items = "Neural PDE surrogates, graph neural networks, graph signal processing, time-series forecasting, Bayesian inference, convex optimization"
+items = "Neural surrogates for partial differential equations, graph neural networks, graph signal processing, time-series forecasting, Bayesian inference, convex optimization"
 
 [[skills]]
-label = "ML engineering"
-items = "PyTorch, PyTorch Lightning, MLflow, Ray Tune, Docker, GitHub Actions, GPU job scheduling, LLM-agent workflows"
+label = "Machine learning engineering"
+items = "PyTorch, PyTorch Lightning, MLflow, Ray Tune, Docker, GitHub Actions, GPU job scheduling, large language model (LLM) agent workflows"
 
 [[skills]]
 label = "Programming"
