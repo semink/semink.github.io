@@ -66,7 +66,7 @@
             },
             {
                 label: "Steering the beam",
-                caption: "Changing the phase of each element steers the main beam toward the intended user, while a null in the pattern points at another user so that the signal does not interfere. During my M.S. at KAIST, with Samsung Electronics, I formulated beam-pattern synthesis as a convex program to reach the global optimum; the work led to a US patent and journal papers.",
+                caption: "Changing the phase of each element steers the main beam toward the intended user, while a null in the pattern points at another user so that the signal does not interfere. During my M.S. at the Korea Advanced Institute of Science and Technology (KAIST), with Samsung Electronics, I formulated beam-pattern synthesis as a convex program to reach the global optimum; the work led to a US patent and journal papers.",
                 enter: function (ctx) {
                     var L = ctx.layer(), c = ctx.colors, ax = 190, ay = 290;
                     var f = makeField(ctx, 20, 14, 340, 266, 116, ax, ay);
